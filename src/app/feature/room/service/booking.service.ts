@@ -9,7 +9,7 @@ import { environment } from 'src/environments/environment';
 })
 export class BookingService {
 
-  apiUrl = environment.apiUrl
+  apiUrl = environment.apiBase
 
   private bookingSource: BehaviorSubject<any>;
   booking$: Observable<any>
@@ -30,15 +30,15 @@ export class BookingService {
   getUserFlights(userId:any){
     let params = new HttpParams().set("userId",userId);
 
-    return this.http.get<any>(this.apiUrl + "flight/booking",{params})
+    return this.http.get<any>(`${this.apiUrl}/flight/booking`,{params})
   }
 
   bookingFlight(booking:any){
-    return this.http.post<any>(this.apiUrl + "flight/booking",booking)
+    return this.http.post<any>(`${this.apiUrl}/flight/booking`,booking)
   }
 
   bookRoom(bookingRequest: BookingRequest):Observable<any>{
-    return this.http.post<BookingRequest>(this.apiUrl + "room/booking",bookingRequest)
+    return this.http.post<BookingRequest>(`${this.apiUrl}/room/booking`,bookingRequest)
   }
 
 
