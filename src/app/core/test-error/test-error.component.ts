@@ -9,34 +9,34 @@ import { environment } from 'src/environments/environment';
 })
 export class TestErrorComponent {
 
-  apiUrl = environment.apiUrl
+  apiUrl = environment.apiBase
   validationErrors: string[] = [];
 
   constructor(private http: HttpClient){}
 
   get404Error(){
-    this.http.get(this.apiUrl+"/hotels").subscribe({
+    this.http.get(`${this.apiUrl}/hotels`).subscribe({
       next: response => console.log(response),
       error: err => console.log(err)
     })
   }
 
   get500Error(){
-    this.http.get(this.apiUrl+"/buggy/serverError").subscribe({
+    this.http.get(`${this.apiUrl}/buggy/serverError`).subscribe({
       next: response => console.log(response),
       error: err => console.log(err)
     })
   }
 
   get400Error(){
-    this.http.get(this.apiUrl+"/buggy/badrequest").subscribe({
+    this.http.get(`${this.apiUrl}/buggy/badrequest`).subscribe({
       next: response => console.log(response),
       error: err => console.log(err)
     })
   }
 
   get400ValidationError(){
-    this.http.get(this.apiUrl+"/hotels/60").subscribe({
+    this.http.get(`${this.apiUrl}/hotels/60`).subscribe({
       next: response => console.log(response),
       error: err => {
         console.log(err)

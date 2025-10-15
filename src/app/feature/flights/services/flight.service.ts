@@ -10,17 +10,17 @@ import { Pagination } from '../../../shared/models/pagination';
 })
 export class FlightService {
 
-  apiUrl = environment.apiUrl
+  apiUrl = environment.apiBase
 
   constructor(private http: HttpClient) { }
 
   bookingFlight(booking:any){
-    return this.http.post<any>(this.apiUrl + "flight/booking",booking)
+    return this.http.post<any>(`${this.apiUrl}/flight/booking`,booking)
   }
 
   getFlight(flightId:any){
     
-    return this.http.get<Flight>(this.apiUrl + "flights/" + flightId)
+    return this.http.get<Flight>(`${this.apiUrl}/flights/${flightId}`)
   }
 
   getFlights(pageNumber:any,pageSize:any):Observable<Pagination<Flight[]>>{
@@ -32,11 +32,11 @@ export class FlightService {
     }
     console.log("Params "+params.get("pageNumber"))
     console.log("Params "+params.get("pageSize"))
-    return this.http.get<Pagination<Flight[]>>(this.apiUrl + "flights",{params});
+    return this.http.get<Pagination<Flight[]>>(`${this.apiUrl}/flights`,{params});
   }
 
   getFlightImage(flightImage:any){
-    return "http://localhost:8080/images/"+flightImage
+    return `${environment.imagesBase}/${flightImage}`
   }
 
   

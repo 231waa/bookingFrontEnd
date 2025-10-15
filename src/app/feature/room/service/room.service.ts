@@ -3,14 +3,14 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { Room } from 'src/app/shared/models/hotel';
 import { RoomSearchRequest } from 'src/app/shared/models/room-search-request';
-import { environment } from 'src/environments/environment.prod';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RoomService {
 
-  apiUrl = environment.apiUrl
+  apiUrl = environment.apiBase
 
   private roomSource: BehaviorSubject<Room>
   public room$: Observable<Room>
@@ -35,7 +35,7 @@ export class RoomService {
   }
 
   getRoom(roomId:any): Observable<Room>{
-    return this.http.get<Room>(this.apiUrl + "/rooms/"+roomId).pipe(
+    return this.http.get<Room>(`${this.apiUrl}/rooms/${roomId}`).pipe(
       tap((room: Room) => {
         this.setRoom(room);
       })
@@ -46,10 +46,10 @@ export class RoomService {
     return this.http.post<Room[]>(`${this.apiUrl}/hotels/${hotelId}/rooms`,param)
   }
   getAmenityImage(image:any): any{
-    return `http://localhost:8080/images${image}`;
+    return `${environment.imagesBase}${image}`;
   }
   getRoomImage(image:any): any{
-    return `http://localhost:8080/images/rooms/${image}`;
+    return `${environment.imagesBase}/rooms/${image}`;
   }
 
 

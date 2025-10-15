@@ -1,3 +1,4 @@
+import { environment } from 'src/environments/environment';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, catchError, map, Observable, throwError } from 'rxjs';
@@ -13,8 +14,8 @@ import { Pagination } from 'src/app/shared/models/pagination';
 })
 export class AuthService {
   
-  private apiUrl = 'http://localhost:8080/api/auth';
-  private fileUrl = "http://localhost:8080/api/auth/uploads"
+  private apiUrl = environment.authApiBase;
+  private fileUrl = environment.authUploadsBase;
 
   private currentUserSubject: BehaviorSubject<any>;
   public currentUser: Observable<any>;
@@ -48,7 +49,7 @@ export class AuthService {
 
   login(user: any): Observable<JwtResponse> {
     console.log("User => "+JSON.stringify(user))
-    return this.http.post<JwtResponse>(this.apiUrl + "/login",user)
+    return this.http.post<JwtResponse>(`${this.apiUrl}/login`,user)
     .pipe(
       map(response => {
       if(response.token && response){
@@ -114,7 +115,7 @@ export class AuthService {
 
     let params = new HttpParams().set("email", email);
 
-    return this.http.post<any>(this.apiUrl+ "/resend-verification",null,{params:params})
+    return this.http.post<any>(`${this.apiUrl}/resend-verification`,null,{params:params})
   }
 
   private handleError(error: HttpErrorResponse) {
@@ -131,7 +132,7 @@ export class AuthService {
   }
 
   profile(): Observable<User>{
-    return this.http.get<any>(this.apiUrl + "/profile")
+    return this.http.get<any>(`${this.apiUrl}/profile`)
   }
 
   getMyBookings(pageNumber:any,pageSize:any):Observable<Pagination<any[]>>{
@@ -142,22 +143,22 @@ export class AuthService {
     console.log("Page : "+params.get("page"))
     console.log("Size : "+params.get("size"))
 
-    return this.http.get<Pagination<any[]>>(this.apiUrl +"/profile/my-booking",{params})
+    return this.http.get<Pagination<any[]>>(`${this.apiUrl}/profile/my-booking`,{params})
   }
 
   sentResetCode(email:any):Observable<any>{
-    return this.http.post<any>(this.apiUrl + "/send-reset-code",{email:email})
+    return this.http.post<any>(`${this.apiUrl}/send-reset-code`,{email:email})
   }
 
   verifyResetCode(email:any,resetCode: any){
     let params = new HttpParams().append("email", email);
-    return this.http.post(this.apiUrl + "/verify-reset-code",resetCode,{params:params})
+    return this.http.post(`${this.apiUrl}/verify-reset-code`,resetCode,{params:params})
   }
 
   resetPassword(email:any,resetPassword: {newPassword:any,confirmPassword:any}){
     let params = new HttpParams().set("email",email);
 
-    return this.http.post(this.apiUrl + "/reset-password",resetPassword,{params:params})
+    return this.http.post(`${this.apiUrl}/reset-password`,resetPassword,{params:params})
   }
   
 

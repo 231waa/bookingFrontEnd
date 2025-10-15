@@ -1,3 +1,4 @@
+import { environment } from 'src/environments/environment';
 import { Component, OnInit } from '@angular/core';
 import { Hotel, HotelWithReviews, Review, ReviewStats } from 'src/app/shared/models/hotel';
 import { HotelService } from '../services/hotel.service';
@@ -141,7 +142,7 @@ export class HotelDetailComponent implements OnInit{
   }
   
   getUserPictureInReview(image:any){
-    return "http://localhost:8080/api/auth/uploads/users/"+image
+    return `${environment.authUploadsBase}/users/${image}`
   }
   
 

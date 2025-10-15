@@ -1,3 +1,4 @@
+import { environment } from 'src/environments/environment';
 import { Component, OnInit } from '@angular/core';
 import { HotelService } from '../services/hotel.service';
 import { Hotel, Review } from 'src/app/shared/models/hotel';
@@ -29,7 +30,7 @@ export class HotelListComponent implements OnInit {
   }
 
   getHotelImageUrl(hotelPicture: any): any {
-    return `http://localhost:8080/uploads/hotels/${hotelPicture}`;
+    return `${environment.uploadsBase}/hotels/${hotelPicture}`;
   }
 
   pageChanged(event: any) {

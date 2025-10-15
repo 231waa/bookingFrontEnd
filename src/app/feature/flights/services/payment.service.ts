@@ -7,12 +7,12 @@ import { environment } from 'src/environments/environment';
 })
 export class PaymentService {
 
-  apiUrl = environment.apiUrl
+  apiUrl = environment.apiBase
 
   constructor(private http: HttpClient) { }
 
 
   processPayment(paymentInfo:any){
-    return this.http.post<any>(this.apiUrl + "payment",paymentInfo)
+    return this.http.post<any>(`${this.apiUrl}/payment`,paymentInfo)
   }
 }

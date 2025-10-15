@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Hotel, Review } from '../../../shared/models/hotel';
 import { BehaviorSubject, catchError, Observable, throwError } from 'rxjs';
 import { AuthService } from 'src/app/auth/services/auth.service';
-import { environment } from 'src/environments/environment.prod';
+import { environment } from 'src/environments/environment';
 import { Pagination } from 'src/app/shared/models/pagination';
 import { HotelSearchParams } from '../../../shared/models/hotel-search-params';
 
@@ -12,7 +12,7 @@ import { HotelSearchParams } from '../../../shared/models/hotel-search-params';
 })
 export class HotelService {
 
-  apiUrl = "http://localhost:8080/api"
+  apiUrl = environment.apiBase
   private hotelSource: BehaviorSubject<Hotel | null>;
   public currentHotel$: Observable<Hotel | null>;
 
@@ -46,7 +46,7 @@ setCurrentHotel(hotel: Hotel): void {
     console.log("Params "+params.get("pageNumber"))
     console.log("Params "+params.get("pageSize"))
 
-    return this.http.get<Pagination<Hotel[]>>(this.apiUrl + "/hotels",{params});
+    return this.http.get<Pagination<Hotel[]>>(`${this.apiUrl}/hotels`,{params});
   }
   
   getReviews(hotelId: any):Observable<Review[]>{
@@ -58,20 +58,20 @@ setCurrentHotel(hotel: Hotel): void {
   }
 
   searchHotels(params: HotelSearchParams) : Observable<Hotel[]>{
-    return this.http.post<Hotel[]>(this.apiUrl + "/hotels/search-hotels",params)
+    return this.http.post<Hotel[]>(`${this.apiUrl}/hotels/search-hotels`,params)
   }
 
   getRoomImage(image:any): any{
-    return `http://localhost:8080/images/rooms/${image}`;
+    return `${environment.imagesBase}/rooms/${image}`;
   }
 
   
 
   getAmenityImage(image:any): any{
-    return `http://localhost:8080/images${image}`;
+    return `${environment.imagesBase}${image}`;
   }
 
   getHotelImageUrl(hotelPicture: any): any {
-    return `http://localhost:8080/uploads/hotels/${hotelPicture}`;
+    return `${environment.uploadsBase}/hotels/${hotelPicture}`;
   }
 }
